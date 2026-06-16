@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  <title>Jmo's Website</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    /* 全局样式 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #222;
+      background-color: #f5f5f7;
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* 颜色与布局变量（可自行调整） */
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f97316;
+      --bg: #f5f5f7;
+      --card-bg: #ffffff;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.12);
+      --shadow-light: 0 10px 25px rgba(15, 23, 42, 0.08);
+      --max-width: 1120px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* 顶部导航栏 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(245, 245, 247, 0.85);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero 区域 */
+    .hero {
+      padding: 72px 0 64px;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.06);
+      color: var(--primary-dark);
+      font-size: 12px;
+      margin-bottom: 18px;
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.25);
+    }
+
+    .hero-title {
+      font-size: 40px;
+      line-height: 1.15;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(120deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .btn-primary {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      box-shadow: var(--shadow-light);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.03);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-outline {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(255, 255, 255, 0.7);
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      background: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .hero-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-meta-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.9);
+    }
+
+    /* Hero 右侧卡片 */
+    .hero-card {
+      background: radial-gradient(circle at top left, #e0edff 0, #ffffff 40%, #fef3e7 100%);
+      border-radius: 26px;
+      padding: 22px 22px 20px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .hero-card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .hero-card-tag {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.06);
+      color: var(--text-muted);
+    }
+
+    .hero-card-main {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 18px;
+      padding: 16px 16px 14px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      margin-bottom: 14px;
+    }
+
+    .hero-card-line1 {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .hero-card-line2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .hero-card-progress {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(226, 232, 240, 0.9);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .hero-card-progress-inner {
+      width: 72%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    .hero-card-footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .hero-card-badges {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hero-card-badge {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.08);
+      color: var(--primary-dark);
+    }
+
+    .hero-card-floating span:first-child {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9ca3af;
+    }
+
+    .hero-card-floating span:last-child {
+      font-size: 12px;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    /* 通用 section 样式 */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* 关于我 */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .about-text {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .about-highlight {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: var(--shadow-light);
+      font-size: 13px;
+      color: var(--text-main);
+      margin-top: 16px;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .about-stat-card {
+      padding: 14px 14px 12px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      text-align: left;
+    }
+
+    .about-stat-number {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .about-stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* 服务 */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 18px 18px 16px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: var(--shadow-light);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      background: rgba(37, 99, 235, 0.08);
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .card-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .card-tag {
+      font-size: 11px;
+      color: var(--primary-dark);
+      background: rgba(37, 99, 235, 0.06);
+      padding: 4px 8px;
+      border-radius: 999px;
+      align-self: flex-start;
+    }
+
+    /* 作品集 */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .portfolio-item {
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: var(--shadow-light);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .portfolio-thumb {
+      height: 140px;
+      background: linear-gradient(135deg, #dbeafe, #fef3c7);
+    }
+
+    .portfolio-body {
+      padding: 12px 14px 12px;
+    }
+
+    .portfolio-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .portfolio-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .portfolio-tag {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.06);
+    }
+
+    /* 联系表单 */
+    .contact-wrapper {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 22px 22px 20px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .form-group label {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .form-group span {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    input,
+    textarea {
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      padding: 8px 10px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      background: #f9fafb;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.35);
+      background: #ffffff;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* 页脚 */
+    footer {
+      padding: 20px 0 26px;
+      border-top: 1px solid rgba(148, 163, 184, 0.35);
+      font-size: 12px;
+      color: var(--text-muted);
+      background: #f9fafb;
+      margin-top: 32px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--primary-dark);
+    }
+
+    /* 响应式 */
+    @media (max-width: 900px) {
+      .hero-inner,
+      .about-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        padding-top: 40px;
+      }
+
+      .hero-card {
+        order: -1;
+      }
+
+      .cards-grid,
+      .portfolio-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-title {
+        font-size: 30px;
+      }
+
+      .cards-grid,
+      .portfolio-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .contact-wrapper {
+        padding: 18px 16px 16px;
+      }
+
+      .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header>
+    <div class="container">
+      <nav class="nav">
+        <div class="logo">
+          <span class="logo-dot"></span>
+          <span>JMO Studio</span>
+        </div>
+        <div class="nav-links">
+          <a href="#hero">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Service</a>
+          <a href="#portfolio">Work showcase</a>
+          <a href="#contact">Contact me</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section id="hero" class="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <div>
+            <div class="hero-badge">
+              <span class="hero-badge-dot"></span>
+              <span>Front-end Design· RWD · Personal Brand</span>
+            </div>
+            <h1 class="hero-title">
+              Make your <span>Website</span><br />
+              looks professional yet warm.
+            </h1>
+            <p class="hero-subtitle">
+              I specialize in clean, modern, and highly usable web design. From personal homepages to small brand websites, 
+              I build a truly unique online presence for you using HTML and CSS.
+            </p>
+            <div class="hero-actions">
+              <a href="#contact" class="btn-primary">
+                Start the project
+                <span>→</span>
+              </a>
+              <a href="#portfolio" class="btn-outline">
+                View previous works
+              </a>
+            </div>
+            <div class="hero-meta">
+              <div class="hero-meta-item">
+                <span class="hero-meta-dot"></span>
+                <span>Responsive Layout · Optimized for Mobile / Tablet / Desktop</span>
+              </div>
+              <div class="hero-meta-item">
+                <span class="hero-meta-dot"></span>
+                <span>Clean, semantic code · Easy to maintain</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="hero-card">
+            <div class="hero-card-header">
+              <div class="hero-card-title">Preview project</div>
+              <div class="hero-card-tag">HTML &amp; CSS Model</div>
+            </div>
+            <div class="hero-card-main">
+              <div class="hero-card-line1">Designing：</div>
+              <div class="hero-card-line2">Personal Brand Landing Page</div>
+              <div class="hero-card-progress">
+                <div class="hero-card-progress-inner"></div>
+              </div>
+              <div class="hero-card-footer">
+                <span>Progress：72%</span>
+                <span>Expected finish date：this week</span>
+              </div>
+              <div class="hero-card-badges">
+                <span class="hero-card-badge">Clean layout</span>
+                <span class="hero-card-badge">soft colour scheme</span>
+                <span class="hero-card-badge">highly efficiency</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">ABOUT</div>
+          <h2 class="section-title">About me</h2>
+          <p class="section-subtitle">
+            My brief introduction, background, and strength
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div>
+            <p class="about-text">
+              I’m a creator who loves front‑end development and design, and I enjoy expressing ideas in a simple and clear way. 
+              I believe a good website isn’t just “beautiful”—it should help visitors quickly understand who you are and what you do.
+              <br /><br />
+              In my projects, I pay close attention to details like typography, spacing, contrast, and readability
+               to ensure a comfortable browsing experience across all devices.
+            </p>
+            <div class="about-highlight">
+              ✅ My working principle and design philosophy<br />
+              <strong>"Less is more， every element should have a reason to exist."</strong>
+            </div>
+          </div>
+
+          <div class="about-stats">
+            <div class="about-stat-card">
+              <div class="about-stat-number">1+</div>
+              <div class="about-stat-label">Years of websit design / front-end experience</div>
+            </div>
+            <div class="about-stat-card">
+              <div class="about-stat-number">10+</div>
+              <div class="about-stat-label">Personal / small project finished</div>
+            </div>
+            <div class="about-stat-card">
+              <div class="about-stat-number">100%</div>
+              <div class="about-stat-label">customized layout and styles</div>
+            </div>
+            <div class="about-stat-card">
+              <div class="about-stat-number">∞</div>
+              <div class="about-stat-label">commitment to details and user experience</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 服务 -->
+    <section id="services">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">SERVICES</div>
+          <h2 class="section-title">What can I do for you</h2>
+          <p class="section-subtitle">
+            Here are some of the services I offer, with additional custom options available.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card-icon">🎯</div>
+            <h3 class="card-title">Personal Profile / Resume website</h3>
+            <p class="card-text">
+              I create clean and professional personal homepages that showcase your experience, skills, and work， 
+              perfect for job applications, school admissions, or building your personal brand.
+            </p>
+            <div class="card-tag">Suitable for: Student / Freelancer</div>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🏷️</div>
+            <h3 class="card-title">Brand Landing Page</h3>
+            <p class="card-text">
+              I create single‑page websites that emphasize core value, feature highlights, and strong calls to action, 
+              perfect for campaigns, courses, apps, or small‑scale projects.
+            </p>
+            <div class="card-tag">Suitable for: Small business / Entrepreneur</div>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">📱</div>
+            <h3 class="card-title">Responsive Web Design</h3>
+            <p class="card-text">
+              If your existing website doesn’t perform well on mobile or tablet, I can refine the layout, fonts, 
+              and spacing to improve usability across all screen sizes.
+            </p>
+            <div class="card-tag">Suitable for: website owner</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 作品集 -->
+    <section id="portfolio">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">WORK</div>
+          <h2 class="section-title">Previous Work Showcase</h2>
+          <p class="section-subtitle">
+            My featured projects
+          </p>
+        </div>
+
+        <div class="portfolio-grid">
+          <article class="portfolio-item">
+            <div class="portfolio-thumb"></div>
+            <div class="portfolio-body">
+              <div class="portfolio-title">Personal Website · Resume</div>
+              <div class="portfolio-meta">
+                <span>Resume built for high school student</span>
+                <span class="portfolio-tag">HTML / CSS</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="portfolio-item">
+            <div class="portfolio-thumb"></div>
+            <div class="portfolio-body">
+              <div class="portfolio-title">Chinese Course Landing Page · Educational</div>
+              <div class="portfolio-meta">
+                <span>Highlight key feature of the course and enrollment information</span>
+                <span class="portfolio-tag">Landing Page</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="portfolio-item">
+            <div class="portfolio-thumb"></div>
+            <div class="portfolio-body">
+              <div class="portfolio-title">Business Official Website· Bright style</div>
+              <div class="portfolio-meta">
+                <span>Show the products and services</span>
+                <span class="portfolio-tag">Brand Site</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系我 -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">CONTACT</div>
+          <h2 class="section-title">Let's talk about your idea</h2>
+          <p class="section-subtitle">
+            Whether you have a project idea, a potential collaboration, or just want to ask “Can this be built?”,
+             you’re welcome to contact me using the form below.
+          </p>
+        </div>
+
+        <div class="contact-wrapper">
+          <form>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="name">Your name</label>
+                <input id="name" type="text" placeholder="Example：James" />
+              </div>
+              <div class="form-group">
+                <label for="email">Email address</label>
+                <input id="email" type="email" placeholder="Example：you@example.com" />
+              </div>
+              <div class="form-group">
+                <label for="subject">Project type</label>
+                <input id="subject" type="text" placeholder="Example：Personal profile / Landing Page" />
+              </div>
+              <div class="form-group">
+                <label for="budget">Budget / Time</label>
+                <input id="budget" type="text" placeholder="Example：In two weeks" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Brief summary / idea of the project</label>
+              <span>Give us a quick summary of what your website looks like</span>
+              <textarea id="message" placeholder="Write down your thoughts……"></textarea>
+            </div>
+
+            <div class="form-footer">
+              <button type="button" class="btn-primary">
+                Submit
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>© 2026 JMO Studio · All rights reserved.</div>
+        <div class="footer-links">
+          <a href="#hero">Back to the top</a>
+          <a href="#portfolio">Work showcase</a>
+          <a href="#contact">Contack</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
